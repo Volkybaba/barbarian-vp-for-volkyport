@@ -35,5 +35,5 @@ Controles: D-pad / setas para mover, A = confirmar / atacar (Shift direito), X/Y
 ## Credits / Katkılar / Créditos / Créditos
 
 - Original game: François Lecornec ("F.L.") — Barbarian remake (QB64).
-- Port and ARM64 build: Volkan and Amiga — QB64-PE cross-build, ARM64 binary v20.
+- Port and ARM64 build: Volkan and Amiga — QB64-PE cross-build, ARM64 binary v21.
 - Porter: Volkan.

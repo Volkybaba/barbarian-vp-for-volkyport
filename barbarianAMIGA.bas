@@ -207,7 +207,6 @@ decor = _LOADIMAGE("AMIGA/menu/menu.png")
 _PUTIMAGE , decor
 
 IF country$ = "USA" THEN logoDS = _LOADIMAGE("AMIGA/menu/logoDS.png"): _PUTIMAGE (46, 10), logoDS
-choix = 1
 menuok = 0
 menuattend:
 _PUTIMAGE , decor
