@@ -207,7 +207,7 @@ decor = _LOADIMAGE("AMIGA/menu/menu.png")
 _PUTIMAGE , decor
 
 IF country$ = "USA" THEN logoDS = _LOADIMAGE("AMIGA/menu/logoDS.png"): _PUTIMAGE (46, 10), logoDS
-choix = 0
+choix = 1
 menuok = 0
 menuattend:
 _PUTIMAGE , decor
@@ -288,19 +288,61 @@ _PUTIMAGE , decor
 
 IF country$ = "USA" THEN logoDS = _LOADIMAGE("AMIGA/menu/logoDS.png"): _PUTIMAGE (46, 10), logoDS
 
+choixstage = 0
+stageok = 1
 stageattend:
 _PUTIMAGE , decor
 
 IF country$ = "USA" THEN logoDS = _LOADIMAGE("AMIGA/menu/logoDS.png"): _PUTIMAGE (46, 10), logoDS
 
+' curseur stage (D-pad, Entree/Shift valider, Echap retour)
+IF choixstage = 0 THEN ycstage = 120
+IF choixstage = 1 THEN ycstage = 128
+IF choixstage = 2 THEN ycstage = 136
+IF choixstage = 3 THEN ycstage = 144
+IF choixstage = 4 THEN ycstage = 168
+LINE (90, ycstage - 3)-(96, ycstage), _RGB32(255, 220, 0)
+LINE (96, ycstage)-(90, ycstage + 3), _RGB32(255, 220, 0)
+LINE (90, ycstage + 3)-(90, ycstage - 3), _RGB32(255, 220, 0)
 _DISPLAY
 _LIMIT 30
+IF _KEYDOWN(20480) THEN
+    IF menudown = 0 THEN
+        choixstage = choixstage + 1
+        IF choixstage > 4 THEN choixstage = 0
+        menudown = 1
+    END IF
+ELSE
+    menudown = 0
+END IF
+IF _KEYDOWN(18432) THEN
+    IF menuup = 0 THEN
+        choixstage = choixstage - 1
+        IF choixstage < 0 THEN choixstage = 4
+        menuup = 1
+    END IF
+ELSE
+    menuup = 0
+END IF
+IF _KEYDOWN(13) OR _KEYDOWN(100303) THEN
+    IF stageok = 0 THEN GOTO stagevalide
+ELSE
+    stageok = 0
+END IF
+IF _KEYDOWN(27) THEN GOTO menu
 IF _KEYDOWN(49) THEN decor$ = "plaine": GOTO variables
 IF _KEYDOWN(50) THEN decor$ = "foret": GOTO variables
 IF _KEYDOWN(51) THEN decor$ = "trone": GOTO variables
 IF _KEYDOWN(52) THEN decor$ = "arene": GOTO variables
 IF _KEYDOWN(54) THEN GOTO menu
 GOTO stageattend
+
+stagevalide:
+IF choixstage = 0 THEN decor$ = "plaine": GOTO variables
+IF choixstage = 1 THEN decor$ = "foret": GOTO variables
+IF choixstage = 2 THEN decor$ = "trone": GOTO variables
+IF choixstage = 3 THEN decor$ = "arene": GOTO variables
+IF choixstage = 4 THEN GOTO menu
 
 
 ' menu options
@@ -890,6 +932,12 @@ DO
             LOOP
             DO: LOOP WHILE _KEYDOWN(13)
             _PUTIMAGE , decor
+            COLOR _RGB(0, 0, 0)
+            _FONT 8
+            _PRINTMODE _KEEPBACKGROUND
+            IF partie$ = "solo" AND demo$ = "non" THEN LOCATE 25, 16: PRINT "ONE  PLAYER";
+            IF partie$ = "vs" THEN LOCATE 25, 16: PRINT "TWO PLAYER";
+            IF demo$ = "oui" THEN LOCATE 25, 14: PRINT "DEMONSTRATION";
             _DISPLAY
             pausetouche = 0
         END IF
